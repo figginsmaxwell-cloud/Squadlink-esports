@@ -14,6 +14,9 @@ let busy = false;
 
 async function request(url, options) {
   const response = await fetch(url, options);
+  if (!(response.headers.get('content-type') || '').includes('application/json')) {
+    throw new Error('Unexpected API response. Stop old servers, restart Express and Vite, and refresh.');
+  }
   const data = await response.json();
   if (!response.ok) throw new Error(data.error || 'Request failed.');
   return data;

@@ -95,6 +95,10 @@ app.delete('/api/profiles/:id', (req, res) => {
   res.json({ message: 'Player listing deleted.' });
 });
 
+app.use('/api', (req, res) => {
+  res.status(404).json({ error: 'API route not found.' });
+});
+
 // Keep error responses readable instead of exposing internal server details.
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
