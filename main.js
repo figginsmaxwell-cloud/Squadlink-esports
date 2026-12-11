@@ -6,6 +6,8 @@ const submitButton = form.querySelector('button[type="submit"]');
 const gameSelect = form.elements.namedItem('game');
 const cancelButton = document.querySelector('#cancel-edit');
 const formTitle = document.querySelector('#form-title');
+const filters = document.querySelector('#filters');
+let profiles = null;
 let editingId = null;
 let gamesReady = false;
 let busy = false;
@@ -34,7 +36,12 @@ async function loadGames() {
   try {
     const games = await request('/api/games');
     gameSelect.replaceChildren(new Option('Choose a game', ''));
-    for (const game of games) gameSelect.add(new Option(game.name, game.name));
+    const filterGame = filters.elements.namedItem('game');
+    filterGame.replaceChildren(new Option('All games', ''));
+    for (const game of games) {
+      gameSelect.add(new Option(game.name, game.name));
+      filterGame.add(new Option(game.name, game.name));
+    }
     gamesReady = games.length > 0;
     if (!gamesReady) status.textContent = 'No games found. Run npm run db:seed.';
   } catch (error) {
@@ -115,14 +122,44 @@ function makePlayerCard(profile) {
   return card;
 }
 
+// Filter the profiles already retrieved from the API.
+function renderProfiles(message = '') {
+  if (profiles === null) return;
+  const criteria = Object.fromEntries(new FormData(filters));
+  const search = criteria.search.trim().toLowerCase();
+  const rank = criteria.rank.trim().toLowerCase();
+  const matches = profiles.filter(profile =>
+    profile.gamer_tag.toLowerCase().includes(search) &&
+    (!criteria.game || profile.game === criteria.game) &&
+    (!criteria.platform || profile.platform === criteria.platform) &&
+    profile.rank.toLowerCase().includes(rank) &&
+    (!criteria.playstyle || profile.playstyle === criteria.playstyle)
+  );
+
+  playerList.replaceChildren(...matches.map(makePlayerCard));
+  let count = 'Showing ' + matches.length + ' of ' + profiles.length + ' player listing(s).';
+  if (!profiles.length) count = 'No players yet. Create the first listing!';
+  else if (!matches.length) count = 'No players match your filters. Try clearing them.';
+  feedback.textContent = message ? message + ' ' + count : count;
+  updateButtons();
+}
+
+filters.addEventListener('input', () => renderProfiles());
+filters.addEventListener('submit', event => event.preventDefault());
+filters.addEventListener('reset', event => {
+  event.preventDefault();
+  for (const field of filters.querySelectorAll('input, select')) field.value = '';
+  renderProfiles();
+});
+
 async function loadProfiles(message = '') {
   feedback.textContent = 'Loading player listings...';
   try {
-    const profiles = await request('/api/profiles');
-    playerList.replaceChildren(...profiles.map(makePlayerCard));
-    const count = profiles.length ? profiles.length + ' player listing(s) available.' : 'No players yet. Create the first listing!';
-    feedback.textContent = message ? message + ' ' + count : count;
+    profiles = await request('/api/profiles');
+    renderProfiles(message);
   } catch (error) {
+    profiles = null;
+    playerList.replaceChildren();
     feedback.textContent = (message ? message + ' ' : '') + 'Could not load players. Check the Express server and refresh.';
   }
   updateButtons();

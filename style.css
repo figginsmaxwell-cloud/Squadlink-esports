@@ -56,3 +56,7 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .danger { background: #993b4c; }
 button[hidden] { display: none; }
+
+.filter-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(160px, 100%), 1fr)); gap: 12px; }
+#filters { margin-bottom: 16px; padding: 18px; }
+#filters button { margin-top: 16px; }

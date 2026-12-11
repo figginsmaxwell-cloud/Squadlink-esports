@@ -61,6 +61,32 @@
     </section>
     <section id="players">
       <h2>Find Players</h2>
+      <form id="filters" class="panel">
+        <div class="filter-grid">
+          <label>Search gamer tag
+            <input name="search" type="search" placeholder="Search for a player">
+          </label>
+          <label>Game
+            <select name="game"><option value="">All games</option></select>
+          </label>
+          <label>Platform
+            <select name="platform">
+              <option value="">All platforms</option>
+              <option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option><option>Mobile</option>
+            </select>
+          </label>
+          <label>Rank
+            <input name="rank" type="search" placeholder="Any rank">
+          </label>
+          <label>Playstyle
+            <select name="playstyle">
+              <option value="">All playstyles</option>
+              <option>Competitive</option><option>Casual</option><option>Ranked</option><option>Practice</option>
+            </select>
+          </label>
+        </div>
+        <button type="reset" class="secondary">Clear filters</button>
+      </form>
       <p id="feedback" role="status">Loading player listings...</p>
       <div id="player-list" class="player-list"></div>
     </section>
