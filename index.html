@@ -29,17 +29,7 @@
           </label>
           <label>Game
             <select name="game" required>
-              <option value="">Choose a game</option>
-              <option>Black Ops III</option>
-              <option>Warzone</option>
-              <option>Brawlhalla</option>
-              <option>Mortal Kombat</option>
-              <option>Fortnite</option>
-              <option>PUBG</option>
-              <option>Valorant</option>
-              <option>Rocket League</option>
-              <option>Rainbow Six Siege</option>
-              <option>Apex Legends</option>
+              <option value="">Loading games...</option>
             </select>
           </label>
           <label>Rank or skill level
@@ -64,14 +54,13 @@
             <textarea name="description" required maxlength="300" rows="3" placeholder="What are you looking for in a teammate?"></textarea>
           </label>
         </div>
-        <button type="submit">Preview listing</button>
+        <button type="submit" disabled>Publish listing</button>
         <p id="form-status" role="status"></p>
       </form>
-      <div id="preview" hidden></div>
     </section>
     <section id="players">
       <h2>Find Players</h2>
-      <p id="feedback" role="status">Player listings will appear here once the API is connected.</p>
+      <p id="feedback" role="status">Loading player listings...</p>
       <div id="player-list" class="player-list"></div>
     </section>
   </main>

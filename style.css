@@ -45,7 +45,10 @@ label { display: flex; flex-direction: column; gap: 7px; font-weight: bold; }
 input, select, textarea { width: 100%; background: #12141d; color: inherit; border: 1px solid #484d63; border-radius: 6px; padding: 10px; font: inherit; font-weight: normal; }
 textarea { resize: vertical; }
 .full-width { grid-column: 1 / -1; }
-#preview { border: 1px solid #484d63; background: #12141d; padding: 18px; border-radius: 8px; overflow-wrap: anywhere; }
-#preview h3 { margin-top: 0; }
 #form-status { color: #bbc0d1; }
 @media (max-width: 580px) { .form-grid { grid-template-columns: 1fr; } header { gap: 12px; flex-wrap: wrap; } }
+
+.player-card { padding: 20px; background: #1b1e2b; border: 1px solid #35394b; border-radius: 10px; overflow-wrap: anywhere; }
+.player-card h3 { margin-top: 0; color: #b7a4ff; }
+.player-details { color: #bbc0d1; font-size: .9rem; }
+button:disabled { opacity: .55; cursor: not-allowed; }
