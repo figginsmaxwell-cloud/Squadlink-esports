@@ -8,11 +8,11 @@ Install Node.js 22 or later. Clone the repository, open its folder in a terminal
 
 ```sh
 npm install
-npm run dev
+npm run server
 ```
 
-Open the local URL shown in the terminal. The homepage is the first development milestone; the Express server and SQLite database are not connected yet.
+Keep the Express terminal running. Open a second terminal in the same folder and run `npm run dev`. Open the local URL shown in the Vite terminal. The Find Players section should confirm that the API is online. The recruitment form currently previews listings; SQLite storage is not connected yet.
 
 ## AI Disclosure Statement
 
-I am using ChatGPT to help plan the project and generate starter code for the Vite homepage. Testing and changes will be documented as the project develops.
+I am using ChatGPT to help plan the project and generate starter code for the Vite homepage, recruitment form, and Express connection. Testing and changes will be documented as the project develops.

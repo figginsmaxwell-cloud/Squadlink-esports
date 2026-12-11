@@ -28,3 +28,19 @@ form.addEventListener('submit', (event) => {
   preview.hidden = false;
   status.textContent = 'Preview ready. This listing is not saved yet.';
 });
+
+// Check the Express connection through Vite's API proxy.
+async function checkServer() {
+  const feedback = document.querySelector('#feedback');
+  feedback.textContent = 'Connecting to the SquadLink API...';
+  try {
+    const response = await fetch('/api/health');
+    if (!response.ok) throw new Error('API request failed');
+    const data = await response.json();
+    feedback.textContent = data.message + ' Player storage is coming next.';
+  } catch (error) {
+    feedback.textContent = 'API offline. Start the Express server and refresh this page.';
+  }
+}
+
+checkServer();
