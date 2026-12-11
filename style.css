@@ -52,3 +52,7 @@ textarea { resize: vertical; }
 .player-card h3 { margin-top: 0; color: #b7a4ff; }
 .player-details { color: #bbc0d1; font-size: .9rem; }
 button:disabled { opacity: .55; cursor: not-allowed; }
+
+.card-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.danger { background: #993b4c; }
+button[hidden] { display: none; }

@@ -20,7 +20,7 @@
       <a class="button secondary" href="#recruit">Create a listing</a>
     </section>
     <section id="recruit" class="panel">
-      <h2>Create a player listing</h2>
+      <h2 id="form-title">Create a player listing</h2>
       <p>Tell other players what kind of teammate you're looking for.</p>
       <form id="profile-form">
         <div class="form-grid">
@@ -55,6 +55,7 @@
           </label>
         </div>
         <button type="submit" disabled>Publish listing</button>
+        <button type="button" id="cancel-edit" class="secondary" hidden>Cancel edit</button>
         <p id="form-status" role="status"></p>
       </form>
     </section>

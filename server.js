@@ -64,6 +64,37 @@ app.post('/api/profiles', (req, res) => {
   res.status(201).json(profile);
 });
 
+function readId(req, res) {
+  const id = Number(req.params.id);
+  if (!/^\d+$/.test(req.params.id) || !Number.isSafeInteger(id) || id < 1) {
+    res.status(400).json({ error: 'Invalid profile ID.' });
+    return null;
+  }
+  return id;
+}
+
+app.put('/api/profiles/:id', (req, res) => {
+  const id = readId(req, res);
+  if (id === null) return;
+  const result = validateProfile(req.body);
+  if (result.error) return res.status(400).json({ error: result.error });
+  const p = result.profile;
+  const updated = db.prepare(`
+    UPDATE profiles SET gamer_tag = ?, game_id = ?, rank = ?, platform = ?,
+      playstyle = ?, discord = ?, description = ? WHERE id = ?
+  `).run(p.gamer_tag, p.game_id, p.rank, p.platform, p.playstyle, p.discord, p.description, id);
+  if (!updated.changes) return res.status(404).json({ error: 'Player listing not found.' });
+  res.json(db.prepare(profileQuery + ' WHERE profiles.id = ?').get(id));
+});
+
+app.delete('/api/profiles/:id', (req, res) => {
+  const id = readId(req, res);
+  if (id === null) return;
+  const deleted = db.prepare('DELETE FROM profiles WHERE id = ?').run(id);
+  if (!deleted.changes) return res.status(404).json({ error: 'Player listing not found.' });
+  res.json({ message: 'Player listing deleted.' });
+});
+
 // Keep error responses readable instead of exposing internal server details.
 app.use((err, req, res, next) => {
   if (err.type === 'entity.parse.failed') {
