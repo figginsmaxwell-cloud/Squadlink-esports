@@ -9,7 +9,7 @@
 <body>
   <header>
     <a class="brand" href="/">SQUADLINK</a>
-    <nav><a href="#players">Find Players</a></nav>
+    <nav><a href="#players">Find Players</a><a href="#recruit">Create Listing</a></nav>
   </header>
   <main>
     <section class="hero">
@@ -17,6 +17,57 @@
       <h1>Find your next teammate.</h1>
       <p>Connect with players who share your game, platform and competitive goals.</p>
       <a class="button" href="#players">Browse players</a>
+      <a class="button secondary" href="#recruit">Create a listing</a>
+    </section>
+    <section id="recruit" class="panel">
+      <h2>Create a player listing</h2>
+      <p>Tell other players what kind of teammate you're looking for.</p>
+      <form id="profile-form">
+        <div class="form-grid">
+          <label>Gamer tag
+            <input name="gamer_tag" required maxlength="40" placeholder="WISP">
+          </label>
+          <label>Game
+            <select name="game" required>
+              <option value="">Choose a game</option>
+              <option>Black Ops III</option>
+              <option>Warzone</option>
+              <option>Brawlhalla</option>
+              <option>Mortal Kombat</option>
+              <option>Fortnite</option>
+              <option>PUBG</option>
+              <option>Valorant</option>
+              <option>Rocket League</option>
+              <option>Rainbow Six Siege</option>
+              <option>Apex Legends</option>
+            </select>
+          </label>
+          <label>Rank or skill level
+            <input name="rank" required maxlength="40" placeholder="Diamond, casual, unranked">
+          </label>
+          <label>Platform
+            <select name="platform" required>
+              <option value="">Choose a platform</option>
+              <option>PC</option><option>PlayStation</option><option>Xbox</option><option>Nintendo Switch</option><option>Mobile</option>
+            </select>
+          </label>
+          <label>Playstyle
+            <select name="playstyle" required>
+              <option value="">Choose a playstyle</option>
+              <option>Competitive</option><option>Casual</option><option>Ranked</option><option>Practice</option>
+            </select>
+          </label>
+          <label>Discord username (optional)
+            <input name="discord" maxlength="40" placeholder="Your Discord username">
+          </label>
+          <label class="full-width">About you
+            <textarea name="description" required maxlength="300" rows="3" placeholder="What are you looking for in a teammate?"></textarea>
+          </label>
+        </div>
+        <button type="submit">Preview listing</button>
+        <p id="form-status" role="status"></p>
+      </form>
+      <div id="preview" hidden></div>
     </section>
     <section id="players">
       <h2>Find Players</h2>
@@ -25,5 +76,6 @@
     </section>
   </main>
   <footer>SquadLink | INF255 Final Project</footer>
+  <script type="module" src="/main.js"></script>
 </body>
 </html>
