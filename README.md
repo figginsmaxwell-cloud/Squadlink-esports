@@ -63,6 +63,4 @@ This is a shared local demo and does not have individual accounts or authenticat
 
 ## AI Disclosure Statement
 
-I used ChatGPT to help plan the app, generate and revise the HTML, CSS and JavaScript, write the Express routes and SQLite schema and seed script, troubleshoot errors, and help with documentation and GitHub commits. ChatGPT also assisted with publishing the code to GitHub.
-
-I pulled the changes into VS Code and ran the app on my computer to check each major feature. I tested the recruitment form, checked the database seed output, and tried creating, editing, deleting and filtering profiles. One issue I found was that saving an edited profile gave an unexpected HTML response instead of JSON. I reported the error to ChatGPT and showed screenshots of the terminals. We found multiple servers running, closed the old terminals and restarted Express and Vite. Editing worked afterward. Based on that issue, I requested help troubleshooting the app, and the final code was revised to show a clearer error for non-JSON responses and prevent Vite from silently switching to another port.
+I used ChatGPT to help write and understand the code, update files on GitHub, and fix errors. I tested the app myself in VS Code. When editing profiles caused an error, I showed ChatGPT what happened, restarted the servers, and used the revised code to improve error handling.
